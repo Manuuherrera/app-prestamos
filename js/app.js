@@ -26,7 +26,7 @@ import { money, dateLong, dateShort, dateNumeric, parseAmount, amountForInput, p
 // ---------------------------------------------------------------------------
 
 // Subir junto con CACHE en sw.js en cada publicación.
-const APP_VERSION = '1.6.0';
+const APP_VERSION = '1.6.1';
 
 let db = store.load();
 const ui = {
@@ -1628,10 +1628,8 @@ function loanSummaryText(loan, { greeting = false } = {}) {
   if (payments.length) {
     lines.push(`• Pagos (${payments.length}):`);
     for (const p of payments) lines.push(`   – ${dateNumeric(p.date)}: ${m(p.amount)}${p.date > asOf ? ' (programado)' : ''}${p.note ? ` · ${p.note}` : ''}`);
-  } else {
-    lines.push('• Pagos: ninguno todavía');
+    lines.push(`• Pagado: ${m(c.paid)}`);
   }
-  lines.push(`• Pagado: ${m(c.paid)}`);
   lines.push(
     c.status === 'paid'
       ? '• Saldado ✅'
